@@ -119,3 +119,27 @@ python main.py --help
 │ --help                                               Show this message and exit.                                                                                │
 ╰─────────────────────────
 ```
+
+## Run GPU test SLURM
+
+### First time
+
+1. Clone this repository: `git clone https://github.com/UCREL/gpu_test.git`
+2. Move to that directory `cd gpu_test`
+3. Create a virtual env: `python -m venv ./venv`
+4. Source the environment: `source ./venv/bin/activate`
+5. Download the python packages: `pip install -r requirements.txt`
+
+### Normal usage after first time
+
+To just test with a gpu machine either on the a2000 or a5000 GPUs:
+
+a2000:
+``` bash
+srun --partition=a2000-5m python main.py
+```
+
+a5000:
+``` bash
+srun --partition=a5000-5m python main.py
+```
