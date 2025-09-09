@@ -143,3 +143,12 @@ a5000:
 ``` bash
 srun --partition=a5000-5m python main.py
 ```
+
+### Test for torch compilation
+
+If the model you are using uses [torch.compile](https://docs.pytorch.org/docs/stable/torch.compiler.html) then additional dependecies need to be installed on HEX for this to work.
+
+To test if all GPU nodes support this on HEX run the following which runs the `main.py` python code using the model [jhu-clsp/ettin-encoder-17m](https://huggingface.co/jhu-clsp/ettin-encoder-17m) which utilises `torch.compile` on 20 array jobs hopefully using all available GPUs from the `a2000` and `a5000` partitions of HEX (only use the 5m partitions), it then saves all nodes logs to `./log/gpu_test_%A` folder where `%A` is the array job ID, you can then see each nodes log by `cat ./log/gpu_test_%A/*` and if `torch.compile` works on HEX each job should have finished without error, if it is not then the job would have failed with an error.
+```bash
+sbatch batch_test_all_nodes.sh
+```
